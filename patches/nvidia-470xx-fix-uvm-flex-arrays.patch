@@ -1,0 +1,33 @@
+--- a/nvidia-uvm/uvm_kvmalloc.c
++++ b/nvidia-uvm/uvm_kvmalloc.c
+@@ -36,7 +36,7 @@
+ typedef struct
+ {
+     size_t alloc_size;
+-    uint8_t ptr[0];
++    uint8_t ptr[];
+ } uvm_vmalloc_hdr_t;
+ 
+ typedef struct
+--- a/nvidia-uvm/uvm_mmu.h
++++ b/nvidia-uvm/uvm_mmu.h
+@@ -167,7 +167,7 @@ struct uvm_page_directory_struct
+     // pointers to child directories on the host.
+     // this array is variable length, so it needs to be last to allow it to
+     // take up extra space
+-    uvm_page_directory_t *entries[0];
++    uvm_page_directory_t *entries[];
+ };
+ 
+ enum
+--- a/nvidia-uvm/uvm_pmm_gpu.c
++++ b/nvidia-uvm/uvm_pmm_gpu.c
+@@ -220,7 +220,7 @@ struct uvm_pmm_gpu_chunk_suballoc_struct
+     // Array of all child subchunks
+     // TODO: Bug 1765461: Can the array be inlined? It could save the parent
+     //       pointer.
+-    uvm_gpu_chunk_t *subchunks[0];
++    uvm_gpu_chunk_t *subchunks[];
+ };
+ 
+ typedef enum
