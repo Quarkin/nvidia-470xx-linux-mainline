@@ -1,0 +1,24 @@
+--- a/Kbuild
++++ b/Kbuild
+@@ -72,6 +72,21 @@
+ $(foreach _module, $(NV_KERNEL_MODULES), \
+  $(eval include $(src)/$(_module)/$(_module).Kbuild))
+ 
++# Keep running objtool per object on the open-source wrapper layer when Kbuild
++# defers objtool to module link time (IBT / KLP_BUILD), so wrappers still emit
++# .return_sites (avoiding __warn_thunk), .retpoline_sites, .orc_unwind, etc.,
++# without touching the prebuilt binary blobs or sealing wrapper endbr64 pads.
++ifdef CONFIG_OBJTOOL
++ ifndef CONFIG_LTO_CLANG
++  ifneq ($(or $(CONFIG_X86_KERNEL_IBT),$(CONFIG_KLP_BUILD)),)
++   NV_WRAPPER_OBJECTS := $(addprefix $(obj)/,$(NVIDIA_OBJECTS) $(NVIDIA_MODESET_OBJECTS))
++   $(NV_WRAPPER_OBJECTS): override objtool-enabled = y
++   $(NV_WRAPPER_OBJECTS): override delay-objtool =
++   $(NV_WRAPPER_OBJECTS): override objtool-args = $(filter-out --ibt --link,$(objtool-args-y)) --module
++  endif
++ endif
++endif
++
+ 
+ ccflags-y += -I$(src)/common/inc
+ ccflags-y += -I$(src)
