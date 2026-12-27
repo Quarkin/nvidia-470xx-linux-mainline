@@ -39,6 +39,8 @@ if [ -n "${NVIDIA_470XX_APPLY_STAGING_PATCHES:-}" ]; then
     apply_patch staging/nvidia-470xx-fix-linux-next-part3.patch
 fi
 apply_patch disable-objtool-override.patch
+apply_patch nvidia-470xx-fix-uvm-flex-arrays.patch
+apply_patch nvidia-470xx-objtool-wrapper-objects.patch
 apply_patch enable-drm-modeset-by-default.patch
 apply_patch nvidia-470xx-fix-linux-6.15-followup.patch
 
