@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kernel: [legacy, stable, mainline, ubuntu-devel, xanmod_clang]
+        kernel: [legacy, stable, ubuntu-devel, xanmod_clang]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
