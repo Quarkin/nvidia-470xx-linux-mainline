@@ -10,7 +10,7 @@ Personal-use fork of [`joanbm/nvidia-470xx-linux-mainline`](https://github.com/j
 * **RAM:** 4 GB
 * **GPU:** NVIDIA GeForce GT 710 (2 GB DDR3)
 * **Storage:** 240 GB SATA SSD
-* **Display Server:** X11 (`xorg-server 21.1.x`; Wayland is not used)
+* **Display Server:** X11 (Wayland is not used as it is not supported)
 
 ## Changes in This Fork
 
