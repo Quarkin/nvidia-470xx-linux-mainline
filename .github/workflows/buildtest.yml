@@ -10,6 +10,7 @@ jobs:
   build-validation:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         kernel: [legacy, stable, mainline, ubuntu-devel, xanmod_clang]
     steps:
