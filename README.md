@@ -5,7 +5,7 @@ Personal-use fork of [`joanbm/nvidia-470xx-linux-mainline`](https://github.com/j
 ## Target PC
 
 * **OS:** Linux Mint 27 (Ubuntu 26.04 LTS base, Cinnamon X11 session)
-* **Kernel:** Linux `7.0.x` (`7.0.13-generic`)
+* **Kernel:** Linux `7.0.x` (`7.0.56-generic`)
 * **CPU:** 2nd Gen Intel Core i3
 * **RAM:** 4 GB
 * **GPU:** NVIDIA GeForce GT 710 (2 GB DDR3)
